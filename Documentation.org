@@ -1,0 +1,167 @@
+I am (quite roughly) documenting my thought process involved in development of this project here. Documenting here to check out how well documenting an application in a github wiki work. PS you can close the whole wiki with =git clone <github-repo>.wiki.git=
+
+** Data Model
+
+Here is the data model I have in mind for first iteration of this application. Reality might change and I will very likely fail to keep the documentation here in sync. But the general idea will probably stay in sync. I am sure I will not be able to make big changes in the approach without putting my thoughts in writing and sorting them out first.
+
+Not all tables might be present in the database. Although I plan ahead quite a bit, I prefer not to put things in code until they are absolutely needed.
+
+*** Organization
+:PROPERTIES:
+:ID:       7ebcaf60-89ec-48be-8ac2-99c3ba83120b
+:END:
+
+A software organization/company/firm.
+
+| Name        | Type |
+|-------------+------|
+| name        | text |
+| logo        | text |
+| logo_square | text |
+
+*** Client
+A client with whom the organization is working on a project. A client may have
+multiple projects with an organization.
+
+Client is usually a company/business. People representing this company are
+Project POC (person of contact).
+
+| Name        | Type |
+|-------------+------|
+| name        | text |
+| logo        | text |
+| square_logo | text |
+| description | text |
+| website     | text |
+
+*** Project
+:PROPERTIES:
+:ID:       a4e704c9-a49b-4724-92b1-544a472a51d2
+:END:
+
+A project in a software company.
+
+| Name                | Type               |
+|---------------------+--------------------|
+| name                | text               |
+| logo                | text               |
+| logo_square         | text               |
+| description         | text               |
+| client_id           | FK -> [[id:cfef6b24-ba80-4070-a3b8-9a5c122864ed][Client]]       |
+| organization_id     | FK -> [[id:7ebcaf60-89ec-48be-8ac2-99c3ba83120b][Organization]] |
+| issue_link_template | text               |
+| pr_link_template    | text               |
+
+*** Team
+
+A project is divided into one or more teams. Teams usually work on "products".
+We don't have a separate data model for products, a =Team= represents a product.
+
+| Name                | Type          |
+|---------------------+---------------|
+| name                | text          |
+| logo                | text          |
+| logo_square         | text          |
+| project_id          | FK -> [[id:a4e704c9-a49b-4724-92b1-544a472a51d2][Project]] |
+| issue_link_template | text          |
+| pr_link_template    | text          |
+
+*** UserLogin
+
+A =UserLogin= is the medium by which a user identify herself to the SoS app.
+
+| Name        | Type       | remarks                   |
+|-------------+------------+---------------------------|
+| provider    | text       | e.g email, google, github |
+| public_key  | text       | e.g email address         |
+| private_key | text       | e.g password              |
+| userId      | FK -> [[id:a0168d9d-92dd-443a-b2bb-469cdcba4d74][User]] |                           |
+
+*** User
+:PROPERTIES:
+:ID:       a0168d9d-92dd-443a-b2bb-469cdcba4d74
+:END:
+
+A =User= of the SoS app. Can login with any number of associated =Identity= s.
+User can make changes to these records.
+
+| Name     | Type |
+|----------+------|
+| name     | text |
+| avatar   | text |
+| email    | text |
+| username | text |
+
+*** Employee
+
+An employee of an [[id:7ebcaf60-89ec-48be-8ac2-99c3ba83120b][Organization]]. An employee might or might not be a [[id:a0168d9d-92dd-443a-b2bb-469cdcba4d74][User]] too. A
+user can't change this record unless she has a specific role/designation in the
+company (e.g manager or HR can change employee details)
+
+| Name            | Type               | Remarks                                                           |
+|-----------------+--------------------+-------------------------------------------------------------------|
+| ecode           | text               |                                                                   |
+| name            | text               | Employee name in Comapny's official records                       |
+| headshot        | text               | Most organizations have an official headshot of their employee(s) |
+| email           | text               | Employee's work email for this organization                       |
+| designation_id  | FK -> [[id:74187702-e9e3-4639-af78-f4e57b0c84fb][Designation]]  |                                                                   |
+| joining_date    | text               |                                                                   |
+| relieving_date  | text               | It is not needed to delete ex-employees.                          |
+| organization_id | FK -> [[id:7ebcaf60-89ec-48be-8ac2-99c3ba83120b][Organization]] |                                                                   |
+| user_id         | FK -> [[id:a0168d9d-92dd-443a-b2bb-469cdcba4d74][User]]         |                                                                   |
+
+*** Designation
+:PROPERTIES:
+:ID:       74187702-e9e3-4639-af78-f4e57b0c84fb
+:END:
+
+Acts as an enum of valid designations for employees.
+
+| Name | Type | Remarks                                   |
+|------+------+-------------------------------------------|
+| ID   | Text | Unique readable ID of designation. e.g TL |
+| Name | Text | User readable name                        |
+
+*** Task
+
+An employee give their daily status in form of tasks they commit to do on a
+particular day.
+
+| Name           | Type       | Remarks                                                                               |
+|----------------+------------+---------------------------------------------------------------------------------------|
+| user_id        | FK -> User |                                                                                       |
+| team_id        | FK -> Team |                                                                                       |
+| title          | text       |                                                                                       |
+| description    | text       |                                                                                       |
+| issue_id       | text       | Issue ID from issue tracker used by team                                              |
+| pr_id          | text       | PR ID form VCS used by team                                                           |
+| is_delivered   | text       |                                                                                       |
+| added_by       | text       | Users can add standup updates for other users in their team. E.g in standup meetings. |
+| billable_hours | text       |                                                                                       |
+| date           | text       |                                                                                       |
+
+*** TaskNote
+
+Notes created on a task. They can be progress updates, challenges faced,
+impediments, or just any text.
+
+| Name         | Type           |
+|--------------+----------------|
+| body         | text           |
+| is_chellenge | text           |
+| is_blocker   | text           |
+| assigned_to  | FK -> User     |
+| parent_id    | FK -> TaskNote |
+
+*** Activity
+
+Most mutations in data model create events. These events are dropped into
+activity. Some views of activity can be presented to user e.g a user can see a
+feed of status update activity of all their team/project members.
+
+| Name       | Type       | Remarks                                                  |
+|------------+------------+----------------------------------------------------------|
+| entity     | text       | Domain object which is mutated                           |
+| operation  | text       | Type of mutation                                         |
+| created_by | FK -> User | User who caused the mutation                             |
+| payload    | JSONB      | Arbitrary JSON payload based on mutation and entity type |
