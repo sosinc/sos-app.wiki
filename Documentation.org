@@ -1,10 +1,18 @@
-I am (quite roughly) documenting my thought process involved in development of this project here. Documenting here to check out how well documenting an application in a github wiki work. PS you can close the whole wiki with =git clone <github-repo>.wiki.git=
+I am (quite roughly) documenting my thought process involved in development of
+this project here. Documenting here to check out how well documenting an
+application in a github wiki work. PS you can close the whole wiki with =git
+clone <github-repo>.wiki.git=
 
 ** Data Model
 
-Here is the data model I have in mind for first iteration of this application. Reality might change and I will very likely fail to keep the documentation here in sync. But the general idea will probably stay in sync. I am sure I will not be able to make big changes in the approach without putting my thoughts in writing and sorting them out first.
+Here is the data model I have in mind for first iteration of this application.
+Reality might change and I will very likely fail to keep the documentation here
+in sync. But the general idea will probably stay in sync. I am sure I will not
+be able to make big changes in the approach without putting my thoughts in
+writing and sorting them out first.
 
-Not all tables might be present in the database. Although I plan ahead quite a bit, I prefer not to put things in code until they are absolutely needed.
+Not all tables might be present in the database. Although I plan ahead quite a
+bit, I prefer not to put things in code until they are absolutely needed.
 
 *** Organization
 :PROPERTIES:
@@ -20,6 +28,9 @@ A software organization/company/firm.
 | logo_square | text |
 
 *** Client
+:PROPERTIES:
+:ID:       f736b0c5-11c9-4868-8c73-29e3cf37cec6
+:END:
 A client with whom the organization is working on a project. A client may have
 multiple projects with an organization.
 
@@ -47,7 +58,7 @@ A project in a software company.
 | logo                | text               |
 | logo_square         | text               |
 | description         | text               |
-| client_id           | FK -> [[id:cfef6b24-ba80-4070-a3b8-9a5c122864ed][Client]]       |
+| client_id           | FK -> [[id:f736b0c5-11c9-4868-8c73-29e3cf37cec6][Client]]
 | organization_id     | FK -> [[id:7ebcaf60-89ec-48be-8ac2-99c3ba83120b][Organization]] |
 | issue_link_template | text               |
 | pr_link_template    | text               |

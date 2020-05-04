@@ -1,0 +1,18 @@
+Keeping this as target of my org-capture to dump an idea about this project
+before I forget it. Ideas here are quite likely to be extremely rough. Feel free
+to drop yours too.
+
+** Show loading screens with "motivational" messages
+- Show messages mid major view change, or periodically. Like instructions shown
+  on game loading screens. Messages can be:
+  - Estimates are estimates. Tasks can take longer or shorter. Be kind to
+    yourself and your colleagues.
+  - The goal is to improve velocity, not to accomplish every story, every time.
+  - Everyone gets stuck or need help every now and then. It is OK. Be
+    comfortable speaking up about it.
+  - Always be growing. Pick at least one story out of your expertise every
+    sprint.
+  - We are all together to build a good product. No one is judging you. Don't
+    judge your colleagues.
+  - When measure becomes the target, it ceases to become a good measure. --
+    Goodheart's Law
