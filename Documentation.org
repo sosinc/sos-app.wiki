@@ -1,7 +1,38 @@
-I am (quite roughly) documenting my thought process involved in development of
-this project here. Documenting here to check out how well documenting an
-application in a github wiki work. PS you can close the whole wiki with =git
-clone <github-repo>.wiki.git=
+* Documentation
+
+** File Upload flow
+
+We use =minio= for storage. Minio is S3 compatible self-hosted storage solution.
+It gives us the freedom to roll our own thing to start with, and then either
+scale it, or move to S3 without hassle.
+
+We offload the file-upload responsibility to client and minio. Here's how the
+file upload flow works:
+
+#+begin_src mermaid :pupeteer-config-file ~/.config/puppeteer.config.json :file ./diagrams/file-upload-flow.svg
+sequenceDiagram
+  Browser ->> Sidecar : GET /v1/storage
+  Sidecar -->> Browser : SignedURL + filepath
+  Browser ->> Minio (via SignedURL) : PUT File
+#+end_src
+
+#+RESULTS:
+[[file:./diagrams/file-upload-flow.svg]]
+
+
+*When uploading a file*,
+
+1. Client makes request to storage api (e.g =sidecar/v1/storage=) to get a
+   =SignedURL= and =filepath=
+2. Client uploads the image using a PUT request to =SignedURL= to upload the
+   file
+3. Client sends =filepath= in the parameters which require a filepath in graphql
+   API
+
+*When downloading a file* (e.g to show in browser),
+
+1. Client has to prefix the filepath it gets from graphql with Storage API url
+   e.g =http://sidecar/v1/storage/<filepath>=
 
 ** Data Model
 
