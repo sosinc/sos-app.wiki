@@ -165,22 +165,27 @@ Acts as an enum of valid designations for employees.
 | Name | Text | User readable name                        |
 
 *** Task
+:PROPERTIES:
+:ID:       0a8a854a-172a-49f2-80d7-eff622ccc493
+:END:
 
 An employee give their daily status in form of tasks they commit to do on a
 particular day.
 
-| Name           | Type       | Remarks                                                                               |
-|----------------+------------+---------------------------------------------------------------------------------------|
-| user_id        | FK -> User |                                                                                       |
-| team_id        | FK -> Team |                                                                                       |
-| title          | text       |                                                                                       |
-| description    | text       |                                                                                       |
-| issue_id       | text       | Issue ID from issue tracker used by team                                              |
-| pr_id          | text       | PR ID form VCS used by team                                                           |
-| is_delivered   | text       |                                                                                       |
-| added_by       | text       | Users can add standup updates for other users in their team. E.g in standup meetings. |
-| billable_hours | text       |                                                                                       |
-| date           | text       |                                                                                       |
+| Name            | Type           | Remarks                                                                               |
+|-----------------+----------------+---------------------------------------------------------------------------------------|
+| ecode           | FK -> Employee |                                                                                       |
+| organization_id | FK -> Employee |                                                                                       |
+| team_id         | FK -> Team     |                                                                                       |
+| title           | text           |                                                                                       |
+| description     | text           |                                                                                       |
+| issue_id        | text           | Issue ID from issue tracker used by team                                              |
+| pr_id           | text           | PR ID form VCS used by team                                                           |
+| is_delivered    | text           |                                                                                       |
+| added_by        | text           | Users can add standup updates for other users in their team. E.g in standup meetings. |
+| estimated_hours | text           |                                                                                       |
+| billable_hours  | text           |                                                                                       |
+| date            | text           |                                                                                       |
 
 *** TaskNote
 
@@ -190,9 +195,9 @@ impediments, or just any text.
 | Name         | Type           |
 |--------------+----------------|
 | body         | text           |
-| is_chellenge | text           |
-| is_blocker   | text           |
-| assigned_to  | FK -> User     |
+| is_challenge | boolean        |
+| is_blocker   | boolean        |
+| is_resolved  | boolean        |
 | parent_id    | FK -> TaskNote |
 
 *** Activity

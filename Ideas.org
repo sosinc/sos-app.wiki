@@ -10,9 +10,20 @@ to drop yours too.
   - The goal is to improve velocity, not to accomplish every story, every time.
   - Everyone gets stuck or need help every now and then. It is OK. Be
     comfortable speaking up about it.
-  - Always be growing. Pick at least one story out of your expertise every
-    sprint.
-  - We are all together to build a good product. No one is judging you. Don't
+  - Always be growing. Pick at least one story from outside of your area of
+    expertise every sprint.
+  - We are all building a good product together. No one is judging you. Don't
     judge your colleagues.
-  - When measure becomes the target, it ceases to become a good measure. --
+  - When measure becomes the target, it ceases to become a good measure. -
     Goodheart's Law
+
+** Gwent like card game for and of an organization's employees
+- This is the rough idea that put the seed of SoS App in my mind. *Allowing
+  people to represent their career on a card, and play games using it*.
+  - This is a dangerous game, many people will not like the cards they get. So
+    we need to have very solid, and very transparent ways of putting numbers on
+    things. And what are these things going to be?
+- A lot about this idea (including game mechanics) aren't figured out yet. But
+  this provides a good general direction. *We want our software development
+  processes to be so good and reliable, that they can be used to resolve people
+  conflicts when a bad employee is shown their gwent card*
