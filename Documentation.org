@@ -16,9 +16,7 @@ sequenceDiagram
   Browser ->> Minio (via SignedURL) : PUT File
 #+end_src
 
-#+RESULTS:
-[[file:./diagrams/file-upload-flow.svg]]
-
+[[diagrams/file-upload-flow.svg]]
 
 *When uploading a file*,
 
