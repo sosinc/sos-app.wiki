@@ -42,13 +42,13 @@ sequenceDiagram
 
 #+begin_src mermaid :pupeteer-config-file ~/.config/puppeteer.config.json :file ./diagrams/employee-create-flow.svg
 sequenceDiagram
-  User ->> Hasura : Create new Employee
-  Hasura ->> DB : Create Employee
-  Hasura ->> User : Employee Created
-  Hasura ->> Sidecar: Employee Created Webhook
-  Sidecar ->> Hasura: Add new User (if needed)
-  Hasura ->> Sidecar: UserLogin Created Webhook
-  Sidecar ->> Hasura: UserLogin Created (if needed)
+  User ->>+ Hasura : Create new Employee
+  Hasura ->> DB : Add new Employee
+  Hasura ->>- User : Employee Created
+  Hasura ->>+ Sidecar: Employee Created Webhook
+  Sidecar ->> DB: Add new User (if needed)
+  Hasura ->> Sidecar: User Created Webhook
+  Sidecar ->>- DB: Add new UserLogin (if needed)
 #+end_src
 
 [[diagrams/employee-create-flow.svg]]
