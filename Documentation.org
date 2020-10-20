@@ -1,5 +1,9 @@
 * Documentation
 
+* Architecture
+
+[[diagrams/overall-architecture.png]]
+
 ** File Upload flow
 
 We use =minio= for storage. Minio is S3 compatible self-hosted storage solution.
