@@ -2,7 +2,7 @@
 
 ** Architecture
 
-[[diagrams/overall-architecture.png]]
+[[diagrams/overall-architecture.jpg]]
 
 you can edit this [here](https://miro.com/welcomeonboard/jpzUuLDcrOLsevfmJb7HlFuCyxZtdZAK618F3OPIIJpwzqI9XGwwHkEzIKXERgG7)
 
