@@ -4,7 +4,7 @@
 
 [[diagrams/overall-architecture.jpg]]
 
-you can edit this [here](https://miro.com/welcomeonboard/jpzUuLDcrOLsevfmJb7HlFuCyxZtdZAK618F3OPIIJpwzqI9XGwwHkEzIKXERgG7)
+you can edit this [[https://miro.com/welcomeonboard/jpzUuLDcrOLsevfmJb7HlFuCyxZtdZAK618F3OPIIJpwzqI9XGwwHkEzIKXERgG7][here]]
 
 ** File Upload flow
 
