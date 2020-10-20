@@ -1,8 +1,10 @@
 * Documentation
 
-* Architecture
+** Architecture
 
 [[diagrams/overall-architecture.png]]
+
+you can edit this [here](https://miro.com/welcomeonboard/jpzUuLDcrOLsevfmJb7HlFuCyxZtdZAK618F3OPIIJpwzqI9XGwwHkEzIKXERgG7)
 
 ** File Upload flow
 
@@ -35,6 +37,19 @@ sequenceDiagram
 
 1. Client has to prefix the filepath it gets from graphql with Storage API url
    e.g =http://sidecar/v1/storage/<filepath>=
+
+** Create Employee Flow
+
+#+begin_src mermaid :pupeteer-config-file ~/.config/puppeteer.config.json :file ./diagrams/employee-create-flow.svg
+sequenceDiagram
+  User ->> Hasura : Create new Employee
+  Hasura ->> DB : Add Employee row
+  Hasura ->> User : Employee Added
+  Hasura ->> Sidecar: Employee Created Webhook
+  Sidecar ->> DB: Add new User if needed
+#+end_src
+
+[[diagrams/employee-create-flow.svg]]
 
 ** Data Model
 
