@@ -2,7 +2,7 @@
 
 * Architecture
 
-[[diagrams/overall-architecture.png]]
+[[diagrams/overall-architecture.jpg]]
 
 ** File Upload flow
 
